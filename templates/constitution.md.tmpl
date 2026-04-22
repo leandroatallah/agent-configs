@@ -1,0 +1,57 @@
+# Project Constitution
+
+Every agent in this pipeline MUST read this file before producing any output. These constraints are non-negotiable and apply to all specs, tests, and production code.
+
+## Project Identity
+
+- **Framework/Runtime**: {{FRAMEWORK}}
+- **Language**: {{LANGUAGE}}
+- **Core module**: {{CORE_MODULE}}
+- **App module**: {{APP_MODULE}}
+
+## Ubiquitous Language (DDD)
+
+Use these terms consistently across all stories, specs, and code. Define your domain-specific terminology here.
+
+| Term | Meaning |
+|---|---|
+| (Define your key entities) | |
+| (Domain-driven concepts) | |
+
+## Bounded Contexts
+
+Map your bounded contexts to packages:
+
+| Context | Package |
+|---|---|
+| Example | `{{CORE_MODULE}}/example/` |
+
+## Non-Negotiable Standards
+
+### Production Code
+- No global mutable state. Inject dependencies via interfaces.
+- Follow your language's best practices for type safety and immutability.
+- Define language-specific style rules below (e.g., naming conventions, error handling patterns).
+
+### Tests
+- Parameterized/data-driven tests for all logic with multiple input/output scenarios.
+- Avoid platform-specific or environment-dependent calls in unit tests.
+- No real timers or sleeps. Use virtual time or test doubles.
+- Tests must be deterministic and non-flaky.
+- Mock only at system boundaries using interfaces.
+- Shared mocks (used across packages) → `{{CORE_MODULE}}/mocks/`.
+- Package-local mocks → alongside the test file in the same directory.
+
+### Git
+- Every story maps to a feature branch: `[ID]-[short-kebab-description]` (e.g., `42-feature-name`).
+- Branch is created before any code is written.
+- No commits are made by agents. The developer owns all version control operations.
+- No `Co-Authored-By` or similar AI attribution trailers in commit messages.
+
+## Coverage Goal
+
+Define your coverage target (e.g., 80%+ across core modules). The Gatekeeper must confirm a positive coverage delta before closing any story.
+
+## Extension Hooks
+
+Before writing a spec, check if `.agents/hooks/before_spec.md` exists. If it does, read and follow its instructions before proceeding.

@@ -1,0 +1,48 @@
+# Agent Configs Example Configuration
+#
+# This file controls which agents and skills are synced from the shared
+# agent-configs repository, where they are cached, and which tools to generate
+# outputs for.
+#
+# Documentation: https://github.com/leandroatallah/agent-configs#usage
+
+# URL and ref for the shared agent-configs repository
+# shared_ref can be: a branch name, a tag, or a commit SHA
+shared_repo: "https://github.com/leandroatallah/agent-configs"
+shared_ref: "main"
+
+# Cache location for the cloned shared repo
+# Defaults to ~/.cache/agent-configs
+cache_dir: "~/.cache/agent-configs"
+
+# (Optional) Cherry-pick which agents to include from shared repo.
+# Omit this section to include all agents.
+include_agents:
+  - spec-engineer
+  - tdd-tester
+  - feature-implementer
+  - gap-detector
+  - coverage-analyzer
+  - coverage-verifier
+  - mock-generator
+  - story-architect
+  - workflow-gatekeeper
+
+# (Optional) Cherry-pick which skills to include from shared repo.
+# Omit this section to include all skills.
+include_skills:
+  - agent-workflow
+  - adr-writer
+  - caveman
+  - caveman-commit
+  - caveman-review
+  - grill-me
+  - unstaged-code-review
+
+# Which tool platforms to generate outputs for.
+# Set to false to skip generation for that tool.
+targets:
+  claude: true
+  kiro: false
+  qwen: false
+  gemini: false
